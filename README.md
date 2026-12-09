@@ -3,23 +3,28 @@
 ![](images/mecanum3_description.png)
 
 ## 準備
-Ubuntu 24.04にROS 2 JazzyとGazebo Harmonicをインストールしてから、ワークスペースに本パッケージと`vs_rover_options_description`を配置してビルドします。
-以下は`~/ros2_ws`に配置する手順です。
-既にクローン済みのリポジトリがある場合、その`git clone`は省略してください。
+
+ROS 2 Jazzy（Ubuntu 24.04）の環境を読み込んだ端末で、ワークスペースの `src` フォルダーに移動してください。
+
+`mecanumrover_description` のJazzy版がサブモジュールなどで取得済みの場合は、そのパッケージを使用してください。モデル単体で使用し、本パッケージが未取得の場合は、次のコマンドでクローンしてください。
 
 ```bash
-source "$(dpkg-query -L ros-jazzy-ros-workspace | awk '/\/setup\.bash$/ {print; exit}')"
-mkdir -p ~/ros2_ws/src
-cd ~/ros2_ws/src
-git clone --branch jazzy https://github.com/vstoneofficial/mecanumrover_description.git mecanumrover_description
-git clone --branch jazzy https://github.com/vstoneofficial/vs_rover_options_description.git vs_rover_options_description
-cd ~/ros2_ws
-rosdep install --from-paths src --ignore-src --rosdistro jazzy -y
+git clone -b "$ROS_DISTRO" https://github.com/vstoneofficial/mecanumrover_description.git
+```
+
+`vs_rover_options_description` が未取得の場合は、同じ `src` フォルダーにクローンしてください。詳細は [vs_rover_options_description](https://github.com/vstoneofficial/vs_rover_options_description) を参照してください。
+
+```bash
+git clone -b "$ROS_DISTRO" https://github.com/vstoneofficial/vs_rover_options_description.git
+```
+
+ワークスペースのルートでビルドし、環境を読み込んでください。別の端末から起動する場合も、起動前にワークスペースの `install/setup.bash` を読み込んでください。
+
+```bash
+rosdep install --from-paths src --ignore-src --rosdistro "$ROS_DISTRO" -y
 colcon build --symlink-install --packages-select vs_rover_options_description mecanumrover_description
 source install/setup.bash
 ```
-
-以降のコマンドは、`~/ros2_ws`で実行してください。
 
 1. 対応するオプション
    - LRF TG30
